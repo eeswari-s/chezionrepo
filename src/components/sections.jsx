@@ -34,9 +34,9 @@ export function PageHero({ eyebrow, title, highlight, sub, crumb, image = '/imag
 /* Static technology strip */
 export function TechStrip() {
   return (
-    <div className="flex flex-wrap justify-center gap-3">
+    <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
       {allTech.map(t => (
-        <span key={t} className="cursor-default rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-body transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand">
+        <span key={t} className="cursor-default rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium sm:px-4 sm:py-2 sm:text-sm text-body transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand">
           {t}
         </span>
       ))}
@@ -60,7 +60,7 @@ export function CTA({ title = "Let's build something", highlight = 'great togeth
               </h2>
               <p className="mt-4 text-white/75">{sub}</p>
             </div>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
               <Button to="/contact">Start a Project</Button>
               <Button to="/services" variant="ghostLight">Our Services</Button>
             </div>
@@ -84,6 +84,10 @@ export function Stagger({ children, className = '' }) {
     </motion.div>
   )
 }
+
+/* Mobile: horizontal swipe rail with snap; sm and up: normal grid (add sm:grid-cols-* yourself) */
+export const rail = '-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-4 pt-2 no-scrollbar sm:mx-0 sm:grid sm:snap-none sm:overflow-visible sm:px-0 sm:pb-0 sm:pt-0'
+export const railItem = 'w-[82%] shrink-0 snap-start sm:w-auto'
 
 export const item = {
   hidden: { opacity: 0, y: 18 },

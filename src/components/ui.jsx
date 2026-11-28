@@ -67,7 +67,7 @@ export function Button({ to, href, children, variant = 'primary', className = ''
     white: 'bg-white text-ink hover:bg-ink hover:text-white',
     ghostLight: 'border border-white/50 text-white hover:bg-white hover:text-ink',
   }[variant]
-  const cls = `group inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 text-sm font-semibold transition-all duration-300 ${styles} ${className}`
+  const cls = `group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-6 py-3.5 text-sm sm:px-7 font-semibold transition-all duration-300 ${styles} ${className}`
   const inner = (
     <>
       {children}
@@ -93,17 +93,18 @@ export function LogoMark({ className = 'h-10 w-10' }) {
   return <img src="/logo-mark.webp" alt="" width="40" height="40" className={`object-contain ${className}`} />
 }
 
-export function Logo({ light = false, className = '' }) {
+export function Logo({ light = false, size = 'md', className = '' }) {
+  const lg = size === 'lg'
   return (
-    <Link to="/" className={`flex items-center gap-2.5 ${className}`} aria-label="Chezion Technologies home">
+    <Link to="/" className={`flex items-center ${lg ? 'gap-4' : 'gap-2.5'} ${className}`} aria-label="Chezion Technologies home">
       {light
-        ? <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-white p-1"><LogoMark className="h-full w-full" /></span>
+        ? <span className={`grid shrink-0 place-items-center bg-white ${lg ? 'h-16 w-16 rounded-xl p-1.5 shadow-lg shadow-black/30 sm:h-[4.5rem] sm:w-[4.5rem]' : 'h-11 w-11 rounded-lg p-1'}`}><LogoMark className="h-full w-full" /></span>
         : <LogoMark className="h-11 w-11 shrink-0" />}
       <span className="leading-none">
-        <span className={`block font-display text-[1.45rem] font-extrabold tracking-wide ${light ? 'text-white' : 'text-ink'}`}>
+        <span className={`block font-display font-extrabold tracking-wide ${lg ? 'text-[2rem] sm:text-[2.25rem]' : 'text-[1.45rem]'} ${light ? 'text-white' : 'text-ink'}`}>
           CHEZI<span className="text-brand">O</span>N
         </span>
-        <span className={`mt-1 block text-[0.55rem] font-semibold uppercase tracking-[0.2em] ${light ? 'text-white/60' : 'text-muted'}`}>Technologies & Services</span>
+        <span className={`block font-semibold uppercase tracking-[0.2em] ${lg ? 'mt-1.5 text-[0.68rem]' : 'mt-1 text-[0.55rem]'} ${light ? 'text-white/60' : 'text-muted'}`}>Technologies & Services</span>
       </span>
     </Link>
   )

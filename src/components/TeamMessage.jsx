@@ -21,13 +21,13 @@ export default function TeamMessage({ compact = false, className = 'bg-canvas' }
             </div>
           </div>
 
-          <div className="p-8 sm:p-12">
+          <div className="p-6 sm:p-12">
             <Eyebrow>Our Team</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">
               Message from <span className="text-brand">Our Team</span>
             </h2>
             <Quote className="mt-6 h-9 w-9 text-brand/25" />
-            <p className="mt-3 font-display text-lg font-medium leading-relaxed text-ink">{teamMessage.intro}</p>
+            <p className="mt-3 font-display text-base font-medium leading-relaxed text-ink sm:text-lg">{teamMessage.intro}</p>
 
             {!compact && teamMessage.paragraphs.map(p => (
               <p key={p.slice(0, 20)} className="mt-4 leading-relaxed text-body">{p}</p>
