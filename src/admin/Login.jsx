@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, LogIn } from 'lucide-react'
-import { LogoMark } from '../components/ui'
+import { BrandI, LogoMark } from '../components/ui'
 import { Spinner, inputCls, useAuth } from './shared'
 
 export default function Login() {
@@ -35,7 +35,7 @@ export default function Login() {
         <div className="relative flex h-full flex-col justify-between p-12">
           <Link to="/" className="flex items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-lg bg-white"><LogoMark className="h-9 w-9" /></span>
-            <span className="font-display text-xl font-extrabold text-white">CHEZION</span>
+            <span className="font-display text-xl font-extrabold text-white">CHEZ<BrandI />ON</span>
           </Link>
           <div>
             <h1 className="text-4xl font-bold leading-tight !text-white">Enquiry management</h1>
@@ -48,7 +48,7 @@ export default function Login() {
       <div className="flex items-center justify-center bg-canvas px-6 py-12">
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <LogoMark className="h-10 w-10" /><span className="font-display text-xl font-extrabold text-ink">CHEZION</span>
+            <LogoMark className="h-10 w-10" /><span className="font-display text-xl font-extrabold text-ink">CHEZ<BrandI />ON</span>
           </div>
           <h2 className="text-3xl font-bold">Admin login</h2>
           <p className="mt-2 text-body">Sign in to manage website enquiries.</p>

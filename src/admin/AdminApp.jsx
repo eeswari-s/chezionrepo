@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { ExternalLink, Inbox, KeyRound, LogOut, Menu, X } from 'lucide-react'
-import { LogoMark } from '../components/ui'
+import { BrandI, LogoMark } from '../components/ui'
 import { AuthProvider, Spinner, useAuth } from './shared'
 import Login from './Login'
 import Enquiries from './Enquiries'
@@ -29,7 +29,7 @@ function Layout() {
       <Link to="/admin" className="flex items-center gap-2.5 px-2">
         <span className="grid h-10 w-10 place-items-center rounded-lg bg-white"><LogoMark className="h-8 w-8" /></span>
         <span className="leading-tight">
-          <span className="block font-display text-lg font-extrabold text-white">CHEZION</span>
+          <span className="block font-display text-lg font-extrabold text-white">CHEZ<BrandI />ON</span>
           <span className="block text-[0.65rem] font-semibold uppercase tracking-widest text-white/50">Admin Panel</span>
         </span>
       </Link>

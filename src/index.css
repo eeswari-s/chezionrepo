@@ -125,3 +125,16 @@ h1, h2, h3, h4 { @apply font-display text-ink; letter-spacing: -0.02em; }
   0%, 55% { background-position: 130% 0, 0 0; }
   85%, 100% { background-position: -30% 0, 0 0; }
 }
+
+/* Light sweep that only shows on the logo's own pixels */
+@utility logo-sweep {
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.55) 50%, transparent 58%) no-repeat;
+  background-size: 300% 100%;
+  -webkit-mask: url('/logo-full.webp') center / contain no-repeat;
+  mask: url('/logo-full.webp') center / contain no-repeat;
+  animation: logo-shine-single 4.5s ease-in-out infinite;
+}
+@keyframes logo-shine-single {
+  0%, 55% { background-position: 130% 0; }
+  85%, 100% { background-position: -30% 0; }
+}

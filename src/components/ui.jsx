@@ -93,15 +93,39 @@ export function LogoMark({ className = 'h-10 w-10' }) {
   return <img src="/logo-mark-clear.webp" alt="" width="40" height="40" className={`object-contain ${className}`} />
 }
 
+/* The "I" of CHEZION with the brand's slanted red tile sitting on top of it (like the logo artwork) */
+export function BrandI() {
+  return (
+    <span className="relative inline-block">
+      I
+      <span aria-hidden="true"
+        className="absolute bottom-[93%] left-1/2 h-[0.2em] w-[0.44em] -translate-x-[30%] -skew-x-[28deg] rounded-[1px] bg-gradient-to-b from-[#ff5a60] via-brand to-brand-dark shadow-[0_1px_2px_rgba(163,17,26,0.45)]" />
+    </span>
+  )
+}
+
 export function Logo({ light = false, size = 'md', className = '' }) {
   const lg = size === 'lg'
+  if (!light) {
+    /* Full official logo artwork; a glossy light sweep runs across the logo pixels only (masked by the logo itself) */
+    return (
+      <Link to="/" className={`relative block shrink-0 ${className}`} aria-label="Chezion Technologies & Services Pvt Ltd home">
+        <motion.img
+          src="/logo-full.webp" alt="Chezion Technologies & Services Pvt Ltd" width="720" height="229"
+          initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease }}
+          className="block h-12 w-auto sm:h-14"
+        />
+        <span aria-hidden="true" className="logo-sweep pointer-events-none absolute inset-0" />
+      </Link>
+    )
+  }
   return (
     <Link to="/" className={`flex items-center ${lg ? 'gap-4' : 'gap-2.5'} ${className}`} aria-label="Chezion Technologies home">
       <LogoMark className={`shrink-0 ${lg ? 'h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]' : 'h-11 w-11'} ${light ? '[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.85))_drop-shadow(0_0_14px_rgba(255,255,255,0.18))]' : ''}`} />
       <span className="leading-none">
         {light ? (
           <span className={`block font-display font-extrabold tracking-wide text-white ${lg ? 'text-[2rem] sm:text-[2.25rem]' : 'text-[1.45rem]'}`}>
-            CHEZI<span className="text-brand">O</span>N
+            CHEZ<BrandI />ON
           </span>
         ) : (
           /* Glossy chrome letters: settle in on load, then a light sweep passes across */
@@ -111,7 +135,7 @@ export function Logo({ light = false, size = 'md', className = '' }) {
             transition={{ duration: 1.1, ease }}
             className="block font-display text-[1.45rem] font-extrabold"
           >
-            <span className="logo-gloss">CHEZI<span className="logo-gloss-red">O</span>N</span>
+            <span className="logo-gloss">CHEZ<BrandI />ON</span>
           </motion.span>
         )}
         <span className={`block font-semibold uppercase tracking-[0.2em] ${lg ? 'mt-1.5 text-[0.68rem]' : 'mt-1 text-[0.55rem]'} ${light ? 'text-white/60' : 'text-muted'}`}>Technologies & Services</span>
