@@ -29,7 +29,7 @@ export default function Navbar() {
           <div className="flex items-center gap-7">
             <a href={`tel:${company.phones[0].replace(/\s/g, '')}`} className="flex items-center gap-2 transition hover:text-white"><Phone className="h-3.5 w-3.5 text-brand-light" />{company.phones[0]}</a>
             <a href={`mailto:${company.email}`} className="flex items-center gap-2 transition hover:text-white"><Mail className="h-3.5 w-3.5 text-brand-light" />{company.email}</a>
-            <span className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-brand-light" />Avadi, Chennai</span>
+            <span className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-brand-light" />Chennai, Tamil Nadu</span>
           </div>
           <a href={company.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 transition hover:text-white"><LinkedInIcon className="h-3.5 w-3.5" /> Follow us</a>
         </div>
