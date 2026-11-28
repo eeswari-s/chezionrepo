@@ -88,18 +88,16 @@ export function IconBadge({ icon: Icon, className = '', size = 'md' }) {
   )
 }
 
-/* Company "C" mark (white background, so on dark surfaces place it on a white tile) */
+/* Company "C" mark (transparent background) */
 export function LogoMark({ className = 'h-10 w-10' }) {
-  return <img src="/logo-mark.webp" alt="" width="40" height="40" className={`object-contain ${className}`} />
+  return <img src="/logo-mark-clear.webp" alt="" width="40" height="40" className={`object-contain ${className}`} />
 }
 
 export function Logo({ light = false, size = 'md', className = '' }) {
   const lg = size === 'lg'
   return (
     <Link to="/" className={`flex items-center ${lg ? 'gap-4' : 'gap-2.5'} ${className}`} aria-label="Chezion Technologies home">
-      {light
-        ? <span className={`grid shrink-0 place-items-center bg-white ${lg ? 'h-16 w-16 rounded-xl p-1.5 shadow-lg shadow-black/30 sm:h-[4.5rem] sm:w-[4.5rem]' : 'h-11 w-11 rounded-lg p-1'}`}><LogoMark className="h-full w-full" /></span>
-        : <LogoMark className="h-11 w-11 shrink-0" />}
+      <LogoMark className={`shrink-0 ${lg ? 'h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]' : 'h-11 w-11'} ${light ? '[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.85))_drop-shadow(0_0_14px_rgba(255,255,255,0.18))]' : ''}`} />
       <span className="leading-none">
         <span className={`block font-display font-extrabold tracking-wide ${lg ? 'text-[2rem] sm:text-[2.25rem]' : 'text-[1.45rem]'} ${light ? 'text-white' : 'text-ink'}`}>
           CHEZI<span className="text-brand">O</span>N
