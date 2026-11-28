@@ -1,8 +1,43 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react'
 import { company, nav, services } from '../data/site'
-import { Logo, LinkedInIcon } from './ui'
+import { LinkedInIcon } from './ui'
+
+/* Animated logo video in a glass frame. Loads only when the footer comes near the screen,
+   plays while visible and pauses when scrolled away. Slight zoom hides the video's corner watermark. */
+function LogoVideo() {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!v.src) v.src = '/videos/logo-intro.mp4'
+        v.play().catch(() => {})
+      } else v.pause()
+    }, { rootMargin: '200px 0px' })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <Link to="/" aria-label="Chezion Technologies home"
+      className="glass-dark group relative block w-full max-w-sm overflow-hidden rounded-2xl p-1.5">
+      <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+      <div className="relative aspect-[16/8] overflow-hidden rounded-xl bg-[#050807]">
+        <video ref={ref} muted loop playsInline preload="none" poster="/videos/logo-intro-poster.webp"
+          aria-label="Chezion Technologies & Services logo"
+          className="absolute inset-0 h-full w-full scale-[1.32] object-cover transition-transform duration-700 group-hover:scale-[1.38]" />
+        {/* glass sheen over the video */}
+        <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.10] via-transparent to-transparent" />
+        <span className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/10" />
+      </div>
+    </Link>
+  )
+}
 
 export default function Footer() {
   return (
@@ -14,11 +49,7 @@ export default function Footer() {
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-6 pb-10 pt-14 sm:gap-12 sm:pb-12 sm:pt-20 lg:grid-cols-12">
         <div className="col-span-2 lg:col-span-4">
-          <div className="glass-dark relative inline-flex overflow-hidden rounded-2xl p-4 pr-6 sm:p-5 sm:pr-8">
-            <span className="pointer-events-none absolute -left-10 -top-10 h-24 w-24 rounded-full bg-brand/40 blur-2xl" />
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-            <Logo light size="lg" className="relative" />
-          </div>
+          <LogoVideo />
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
             An emerging IT solutions and technology services company helping businesses grow through innovative, reliable and technology-driven solutions.
           </p>

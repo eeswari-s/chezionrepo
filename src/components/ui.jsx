@@ -99,9 +99,21 @@ export function Logo({ light = false, size = 'md', className = '' }) {
     <Link to="/" className={`flex items-center ${lg ? 'gap-4' : 'gap-2.5'} ${className}`} aria-label="Chezion Technologies home">
       <LogoMark className={`shrink-0 ${lg ? 'h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]' : 'h-11 w-11'} ${light ? '[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.85))_drop-shadow(0_0_14px_rgba(255,255,255,0.18))]' : ''}`} />
       <span className="leading-none">
-        <span className={`block font-display font-extrabold tracking-wide ${lg ? 'text-[2rem] sm:text-[2.25rem]' : 'text-[1.45rem]'} ${light ? 'text-white' : 'text-ink'}`}>
-          CHEZI<span className="text-brand">O</span>N
-        </span>
+        {light ? (
+          <span className={`block font-display font-extrabold tracking-wide text-white ${lg ? 'text-[2rem] sm:text-[2.25rem]' : 'text-[1.45rem]'}`}>
+            CHEZI<span className="text-brand">O</span>N
+          </span>
+        ) : (
+          /* Glossy chrome letters: settle in on load, then a light sweep passes across */
+          <motion.span
+            initial={{ opacity: 0, letterSpacing: '0.35em', filter: 'blur(6px)' }}
+            animate={{ opacity: 1, letterSpacing: '0.025em', filter: 'blur(0px)' }}
+            transition={{ duration: 1.1, ease }}
+            className="block font-display text-[1.45rem] font-extrabold"
+          >
+            <span className="logo-gloss">CHEZI<span className="logo-gloss-red">O</span>N</span>
+          </motion.span>
+        )}
         <span className={`block font-semibold uppercase tracking-[0.2em] ${lg ? 'mt-1.5 text-[0.68rem]' : 'mt-1 text-[0.55rem]'} ${light ? 'text-white/60' : 'text-muted'}`}>Technologies & Services</span>
       </span>
     </Link>
