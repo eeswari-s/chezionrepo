@@ -5,7 +5,7 @@ import { PageHero } from '../components/sections'
 
 function LegalBody({ sections }) {
   return (
-    <section className="bg-white px-6 py-20">
+    <section className="bg-white px-6 py-14 sm:py-20">
       <Reveal className="mx-auto max-w-4xl">
         <p className="text-sm text-muted">Last updated: {new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
         <div className="mt-8 space-y-9">

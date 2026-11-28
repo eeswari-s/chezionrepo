@@ -37,7 +37,7 @@ export function Eyebrow({ children, light = false }) {
   )
 }
 
-export function SectionHeading({ eyebrow, title, highlight, sub, center = true, light = false, className = 'mb-14' }) {
+export function SectionHeading({ eyebrow, title, highlight, sub, center = true, light = false, className = 'mb-10 sm:mb-14' }) {
   return (
     <Reveal className={`max-w-3xl ${center ? 'mx-auto text-center' : ''} ${className}`}>
       {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
@@ -88,21 +88,17 @@ export function IconBadge({ icon: Icon, className = '', size = 'md' }) {
   )
 }
 
+/* Company "C" mark (white background, so on dark surfaces place it on a white tile) */
 export function LogoMark({ className = 'h-10 w-10' }) {
-  return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <path d="M48 17a21 21 0 1 0 0 30" fill="none" stroke="#d71920" strokeWidth="9" strokeLinecap="round" />
-      <path d="M17 15a21 21 0 0 1 22-7" fill="none" stroke="#111216" strokeWidth="4.5" strokeLinecap="round" />
-      <rect x="44" y="4" width="7" height="7" fill="#d71920" />
-      <rect x="52" y="11" width="6" height="6" fill="#111216" />
-    </svg>
-  )
+  return <img src="/logo-mark.webp" alt="" width="40" height="40" className={`object-contain ${className}`} />
 }
 
 export function Logo({ light = false, className = '' }) {
   return (
     <Link to="/" className={`flex items-center gap-2.5 ${className}`} aria-label="Chezion Technologies home">
-      <LogoMark className="h-10 w-10 shrink-0" />
+      {light
+        ? <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-white p-1"><LogoMark className="h-full w-full" /></span>
+        : <LogoMark className="h-11 w-11 shrink-0" />}
       <span className="leading-none">
         <span className={`block font-display text-[1.45rem] font-extrabold tracking-wide ${light ? 'text-white' : 'text-ink'}`}>
           CHEZI<span className="text-brand">O</span>N

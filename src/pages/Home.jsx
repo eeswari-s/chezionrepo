@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2, Quote } from 'lucide-react'
-import { company, industries, processSteps, services, servicesIntro, whyUs } from '../data/site'
-import { Button, Card, Eyebrow, IconBadge, LinkedInIcon, Photo, Reveal, SectionHeading, ease } from '../components/ui'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { industries, processSteps, services, servicesIntro, whyUs } from '../data/site'
+import { Button, Card, Eyebrow, IconBadge, Photo, Reveal, SectionHeading, ease } from '../components/ui'
+import TeamMessage from '../components/TeamMessage'
 import { CTA, Stagger, TechStrip, item } from '../components/sections'
 import { posts } from '../data/blog'
 import { PostCard } from './Blog'
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-canvas pb-20 pt-36 lg:pb-28 lg:pt-48">
+    <section className="relative overflow-hidden bg-canvas pb-16 pt-28 sm:pt-36 lg:pb-28 lg:pt-48">
       <div className="absolute inset-0 bg-dots opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div className="absolute right-0 top-0 hidden h-full w-[42%] bg-white lg:block" />
 
@@ -38,7 +39,7 @@ function Hero() {
           <div className="absolute -bottom-8 -left-6 hidden w-56 sm:block">
             <Photo src="/images/team.jpg" alt="Developers at work" className="aspect-[4/3] border-[6px] border-white shadow-xl" />
           </div>
-          <div className="glass absolute -right-4 top-8 hidden rounded-xl px-5 py-4 sm:block">
+          <div className="glass absolute right-3 top-6 hidden lg:-right-4 lg:top-8 rounded-xl px-5 py-4 sm:block">
             <p className="font-display text-sm font-bold text-ink">End-to-end IT Services</p>
             <p className="mt-0.5 text-xs text-muted">Servers · Network · Security · Cloud</p>
           </div>
@@ -72,7 +73,7 @@ function ServiceHighlights() {
 
 function AboutPreview() {
   return (
-    <section className="bg-white px-6 py-24">
+    <section className="bg-white px-6 py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
         <Reveal className="relative">
           <div className="group overflow-hidden rounded-xl border border-line shadow-xl shadow-ink/10">
@@ -110,7 +111,7 @@ function AboutPreview() {
 
 function ServicesGrid() {
   return (
-    <section className="bg-canvas px-6 py-24">
+    <section className="bg-canvas px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Our Services" title="IT services that" highlight="drive results" sub={servicesIntro} />
         <Stagger className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -142,7 +143,7 @@ function ServicesGrid() {
 
 function WhyUs() {
   return (
-    <section className="relative overflow-hidden bg-ink px-6 py-24">
+    <section className="relative overflow-hidden bg-ink px-6 py-16 sm:py-24">
       <div className="absolute inset-y-0 left-0 hidden w-[45%] lg:block">
         <img src="/images/office.jpg" alt="" className="h-full w-full object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink" />
@@ -169,7 +170,7 @@ function WhyUs() {
 
 function ProcessPreview() {
   return (
-    <section className="bg-white px-6 py-24">
+    <section className="bg-white px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="How We Work" title="A simple, transparent" highlight="process" />
         <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -193,7 +194,7 @@ function ProcessPreview() {
 
 function IndustriesPreview() {
   return (
-    <section className="bg-canvas px-6 py-24">
+    <section className="bg-canvas px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <SectionHeading center={false} className="" eyebrow="Industries" title="Solutions for" highlight="every industry" />
@@ -217,7 +218,7 @@ function IndustriesPreview() {
 
 function Technologies() {
   return (
-    <section className="bg-white px-6 py-24">
+    <section className="bg-white px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-5xl">
         <SectionHeading eyebrow="Technologies" title="Built with modern," highlight="proven tools" />
         <Reveal><TechStrip /></Reveal>
@@ -228,7 +229,7 @@ function Technologies() {
 
 function BlogPreview() {
   return (
-    <section className="bg-white px-6 py-24">
+    <section className="bg-white px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <SectionHeading center={false} className="" eyebrow="Latest Insights" title="From our" highlight="blog" />
@@ -242,36 +243,6 @@ function BlogPreview() {
   )
 }
 
-function FounderMessage() {
-  return (
-    <section className="bg-canvas px-6 py-24">
-      <Reveal className="mx-auto max-w-6xl">
-        <div className="grid overflow-hidden rounded-2xl border border-line bg-white shadow-xl shadow-ink/5 md:grid-cols-[320px_1fr]">
-          <div className="relative grid min-h-[260px] place-items-center bg-ink">
-            <img src="/images/team.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
-            <div className="relative grid h-36 w-36 place-items-center rounded-full border-4 border-white/20 bg-brand font-display text-4xl font-bold text-white">KB</div>
-          </div>
-          <div className="p-8 sm:p-12">
-            <Eyebrow>Founder's Message</Eyebrow>
-            <Quote className="mt-6 h-10 w-10 text-brand/25" />
-            <p className="mt-3 font-display text-xl font-medium leading-relaxed text-ink">
-              At Chezion, we believe technology should simplify business, not complicate it. Our commitment is to understand every client deeply and deliver solutions that create real, lasting value.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
-              <div>
-                <p className="font-display text-lg font-bold text-ink">{company.founder.name}</p>
-                <p className="text-sm text-muted">{company.founder.role}</p>
-              </div>
-              <a href={company.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand">
-                <LinkedInIcon /> LinkedIn
-              </a>
-            </div>
-          </div>
-        </div>
-      </Reveal>
-    </section>
-  )
-}
 
 export default function Home() {
   return (
@@ -284,7 +255,7 @@ export default function Home() {
       <ProcessPreview />
       <IndustriesPreview />
       <Technologies />
-      <FounderMessage />
+      <TeamMessage compact />
       <BlogPreview />
       <CTA />
     </>

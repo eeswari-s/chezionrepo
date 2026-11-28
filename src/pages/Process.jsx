@@ -9,7 +9,7 @@ export default function Process() {
       <PageHero crumb="Our Process" eyebrow="How We Work" title="From idea to impact," highlight="step by step" image="/images/consult.jpg"
         sub="A transparent, collaborative process that keeps you informed and in control from the first conversation to long after launch." />
 
-      <section className="bg-canvas px-6 py-20">
+      <section className="bg-canvas px-6 py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <div className="group overflow-hidden rounded-xl border border-line shadow-xl shadow-ink/10">
@@ -27,7 +27,7 @@ export default function Process() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-24">
+      <section className="bg-white px-6 py-16 sm:py-24">
         <div className="mx-auto max-w-5xl">
           <SectionHeading eyebrow="Our Process" title="Six steps to" highlight="successful delivery" />
           <div className="relative">
@@ -54,7 +54,7 @@ export default function Process() {
         </div>
       </section>
 
-      <section className="bg-canvas px-6 py-24">
+      <section className="bg-canvas px-6 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Engagement Models" title="Flexible ways to" highlight="work together" />
           <Stagger className="grid gap-7 md:grid-cols-3">

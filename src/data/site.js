@@ -13,7 +13,6 @@ export const company = {
   phones: ['+91 97501 12326', '+91 94444 37326'],
   email: 'info@cheziontech.com',
   linkedin: 'https://www.linkedin.com/in/chezion-technologies-undefined-b450b6452/',
-  founder: { name: 'Kishore Babu', role: 'Founder & Managing Director' },
   mapQuery: '13.1135139,80.1022618',
   mapLink: 'https://maps.app.goo.gl/L5NZLjDofqFaqMYo9',
 }
@@ -197,3 +196,14 @@ export const faqs = [
   { c: 'Getting Started', q: 'How long does a typical project take?', a: 'It depends on scope. Network or server setups can often be completed in days, while websites and custom software take weeks to months. We share a clear timeline after understanding your requirements.' },
   { c: 'Getting Started', q: 'Can you assess our existing IT setup first?', a: 'Yes. We can review your current servers, network, security and systems, identify gaps, and recommend practical improvements before any work begins.' },
 ]
+
+export const teamMessage = {
+  title: 'Message from Our Team',
+  intro: 'At Chezion Technologies & Services, we believe that strong technical expertise, teamwork, and a commitment to quality are the foundation of reliable IT solutions.',
+  paragraphs: [
+    'Our team brings a practical, problem-solving approach to every project, with expertise across server infrastructure, networking, system administration, IT support, and modern technology solutions. We focus on understanding each business’s technical requirements and delivering solutions that are secure, efficient, and dependable.',
+    'We work together to simplify complex IT challenges, maintain reliable operations, and help businesses make the most of technology. Every solution we deliver reflects our shared commitment to quality, continuous learning, and customer satisfaction.',
+  ],
+  closing: 'Together, we are committed to building reliable technology that businesses can trust.',
+  expertise: ['Server Infrastructure', 'Networking', 'System Administration', 'IT Support', 'Modern Technology Solutions'],
+}

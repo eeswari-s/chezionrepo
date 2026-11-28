@@ -21,7 +21,7 @@ export default function Services() {
       <PageHero crumb="Services" eyebrow="Our Services" title="IT services that keep your business" highlight="running" image="/images/network.jpg" sub={servicesIntro} />
 
       {/* Overview: quick links to each service */}
-      <section className="bg-canvas px-6 py-20">
+      <section className="bg-canvas px-6 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="What We Offer" title="Complete IT solutions" highlight="under one roof" />
           <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

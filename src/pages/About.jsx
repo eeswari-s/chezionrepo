@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
-import { CheckCircle2, Quote } from 'lucide-react'
-import { company, mission, services, values } from '../data/site'
-import { Card, Eyebrow, IconBadge, LinkedInIcon, Photo, Reveal, SectionHeading } from '../components/ui'
+import { mission, services, values } from '../data/site'
+import { Card, IconBadge, Photo, Reveal, SectionHeading } from '../components/ui'
 import { CTA, PageHero, Stagger, item } from '../components/sections'
+import TeamMessage from '../components/TeamMessage'
 
 export default function About() {
   return (
@@ -11,7 +11,7 @@ export default function About() {
         sub="An emerging IT solutions and technology services company committed to helping businesses grow through innovative, reliable and technology-driven solutions." />
 
       {/* Story */}
-      <section className="bg-white px-6 py-24">
+      <section className="bg-white px-6 py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2">
           <Reveal className="relative">
             <Photo src="/images/consult.jpg" alt="Chezion team discussion" className="aspect-[4/4.2]" />
@@ -33,7 +33,7 @@ export default function About() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="bg-canvas px-6 py-24">
+      <section className="bg-canvas px-6 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Purpose" title="Our mission &" highlight="vision" />
           <Stagger className="grid gap-7 md:grid-cols-2">
@@ -51,7 +51,7 @@ export default function About() {
       </section>
 
       {/* What we do */}
-      <section className="bg-white px-6 py-24">
+      <section className="bg-white px-6 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Expertise" title="What we" highlight="specialise in" />
           <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -71,7 +71,7 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="bg-ink px-6 py-24">
+      <section className="bg-ink px-6 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading light eyebrow="Core Values" title="What drives" highlight="everything we do" />
           <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -87,35 +87,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Leadership */}
-      <section className="bg-canvas px-6 py-24">
-        <div className="mx-auto max-w-5xl">
-          <SectionHeading eyebrow="Leadership" title="Meet our" highlight="founder" />
-          <Reveal>
-            <div className="grid overflow-hidden rounded-2xl border border-line bg-white shadow-xl shadow-ink/5 md:grid-cols-[300px_1fr]">
-              <div className="grid min-h-[280px] place-items-center bg-gradient-to-br from-brand to-brand-dark">
-                <div className="grid h-40 w-40 place-items-center rounded-full border-4 border-white/30 bg-white/10 font-display text-5xl font-bold text-white">KB</div>
-              </div>
-              <div className="p-8 sm:p-10">
-                <Eyebrow>{company.founder.role}</Eyebrow>
-                <h3 className="mt-3 text-3xl font-bold">{company.founder.name}</h3>
-                <div className="mt-6 flex gap-3">
-                  <Quote className="h-7 w-7 shrink-0 text-brand/30" />
-                  <p className="leading-relaxed text-body">Every business deserves technology that fits it perfectly. Our focus is simple: listen closely, build with quality and stay with our clients as they grow.</p>
-                </div>
-                <ul className="mt-6 grid gap-2.5 text-sm text-ink sm:grid-cols-2">
-                  {['Client-first approach', 'Quality-driven delivery', 'Innovation mindset', 'Long-term partnerships'].map(t => (
-                    <li key={t} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-brand" />{t}</li>
-                  ))}
-                </ul>
-                <a href={company.linkedin} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand">
-                  <LinkedInIcon /> View LinkedIn Profile
-                </a>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <TeamMessage />
 
       <CTA />
     </>

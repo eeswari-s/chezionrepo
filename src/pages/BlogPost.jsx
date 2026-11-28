@@ -17,7 +17,7 @@ export default function BlogPost() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden bg-ink pb-16 pt-40 sm:pt-48">
+      <section className="relative overflow-hidden bg-ink pb-12 pt-32 sm:pb-16 sm:pt-48">
         <img src={post.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/50" />
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} className="relative mx-auto max-w-4xl px-6">
@@ -90,7 +90,7 @@ export default function BlogPost() {
       </section>
 
       {/* Related */}
-      <section className="bg-canvas px-6 py-20">
+      <section className="bg-canvas px-6 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-10 text-3xl font-bold">More <span className="text-brand">articles</span></h2>
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">

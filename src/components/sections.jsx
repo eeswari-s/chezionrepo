@@ -7,7 +7,7 @@ import { Button, Eyebrow, Reveal, ease } from './ui'
 /* Inner page banner: photo with dark overlay */
 export function PageHero({ eyebrow, title, highlight, sub, crumb, image = '/images/office.jpg' }) {
   return (
-    <section className="relative overflow-hidden bg-ink pb-20 pt-40 sm:pb-24 sm:pt-48">
+    <section className="relative overflow-hidden bg-ink pb-14 pt-32 sm:pb-24 sm:pt-48">
       <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/45" />
       <div className="absolute bottom-0 left-0 h-1 w-1/3 bg-brand" />
@@ -47,9 +47,9 @@ export function TechStrip() {
 /* Call-to-action banner */
 export function CTA({ title = "Let's build something", highlight = 'great together', sub = 'Tell us about your business goals. We will help you find the right technology to reach them.' }) {
   return (
-    <section className="bg-white px-6 py-20">
+    <section className="bg-white px-6 py-14 sm:py-20">
       <Reveal>
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-ink px-8 py-14 sm:px-14">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-ink px-6 py-10 sm:px-14 sm:py-14">
           <img src="/images/meeting.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" />
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-brand-dark/80" />
           <div className="absolute left-0 top-0 h-full w-1.5 bg-brand" />

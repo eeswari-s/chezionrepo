@@ -44,7 +44,7 @@ export default function Faq() {
       <PageHero crumb="FAQ" eyebrow="Help Center" title="Frequently asked" highlight="questions" image="/images/contact.jpg"
         sub="Answers to common questions about our services, support and how to get started with Chezion." />
 
-      <section className="bg-canvas px-6 py-20">
+      <section className="bg-canvas px-6 py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_340px]">
           <div>
             {/* Search + categories */}

@@ -9,7 +9,7 @@ export default function Industries() {
       <PageHero crumb="Industries" eyebrow="Industries We Serve" title="Solutions shaped for" highlight="your industry" image="/images/network.jpg"
         sub="Each industry works differently. Our solutions are built around the real challenges of your domain." />
 
-      <section className="bg-canvas px-6 py-24">
+      <section className="bg-canvas px-6 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Sectors" title="Industries we" highlight="work with" />
           <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -26,7 +26,7 @@ export default function Industries() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-24">
+      <section className="bg-white px-6 py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
           <div>
             <SectionHeading center={false} className="mb-8" eyebrow="Our Approach" title="Industry knowledge meets" highlight="modern technology" />

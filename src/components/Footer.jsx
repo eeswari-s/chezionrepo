@@ -10,8 +10,8 @@ export default function Footer() {
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand via-brand-light to-brand-dark" />
       <div className="absolute -right-40 -top-40 h-96 w-96 rounded-full bg-brand/15 blur-[120px]" />
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-6 pb-14 pt-20 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-6 pb-12 pt-16 sm:gap-12 sm:pt-20 lg:grid-cols-12">
+        <div className="col-span-2 lg:col-span-4">
           <Logo light />
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
             An emerging IT solutions and technology services company helping businesses grow through innovative, reliable and technology-driven solutions.
@@ -22,7 +22,7 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="col-span-1 lg:col-span-2">
           <h4 className="mb-5 text-base font-semibold !text-white">Company</h4>
           <ul className="space-y-3 text-sm">
             {nav.filter(n => n.to !== '/services' && n.to !== '/').map(n => (
@@ -31,7 +31,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="lg:col-span-3">
+        <div className="col-span-1 lg:col-span-3">
           <h4 className="mb-5 text-base font-semibold !text-white">Services</h4>
           <ul className="space-y-3 text-sm">
             {services.map(s => (
@@ -40,7 +40,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="lg:col-span-3">
+        <div className="col-span-2 lg:col-span-3">
           <h4 className="mb-5 text-base font-semibold !text-white">Contact</h4>
           <ul className="space-y-4 text-sm">
             <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-light" /><a href={company.mapLink} target="_blank" rel="noreferrer" className="hover:text-white">{company.address}</a></li>

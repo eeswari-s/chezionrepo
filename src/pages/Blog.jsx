@@ -47,7 +47,7 @@ export default function Blog() {
       <PageHero crumb="Blog" eyebrow="Insights" title="IT insights for" highlight="growing businesses" image="/images/laptop.jpg"
         sub="Practical tips and guides on servers, networking, cybersecurity, cloud and software to help your business run better." />
 
-      <section className="bg-white px-6 py-20">
+      <section className="bg-white px-6 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl">
           {/* Featured post */}
           {cat === 'All' && (

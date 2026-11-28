@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Navbar from './components/Navbar'
@@ -15,6 +15,8 @@ import BlogPost from './pages/BlogPost'
 import Faq from './pages/Faq'
 import Contact from './pages/Contact'
 import { NotFound, Privacy, Terms } from './pages/Legal'
+
+const AdminApp = lazy(() => import('./admin/AdminApp'))
 
 const routes = [
   ['/', Home], ['/about', About], ['/services', Services], ['/industries', Industries],
@@ -41,6 +43,15 @@ export default function App() {
   useEffect(() => {
     if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' })
   }, [location.pathname, location.hash])
+
+  // Admin panel: separate layout, loaded only when visited
+  if (location.pathname === '/admin' || location.pathname.startsWith('/admin/')) {
+    return (
+      <Suspense fallback={<div className="grid min-h-screen place-items-center bg-canvas"><span className="h-8 w-8 animate-spin rounded-full border-2 border-brand border-t-transparent" /></div>}>
+        <Routes><Route path="/admin/*" element={<AdminApp />} /></Routes>
+      </Suspense>
+    )
+  }
 
   return (
     <>

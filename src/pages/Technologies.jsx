@@ -12,7 +12,7 @@ export default function Technologies() {
       <PageHero crumb="Technologies" eyebrow="Our Tech Stack" title="Modern tools," highlight="proven results" image="/images/security.jpg"
         sub="We pick the right technology for each problem, using modern, reliable and widely supported tools that scale with you." />
 
-      <section className="bg-canvas px-6 py-24">
+      <section className="bg-canvas px-6 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Expertise" title="Technologies we" highlight="work with" />
           <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -35,7 +35,7 @@ export default function Technologies() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-24">
+      <section className="bg-white px-6 py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
           <Reveal><Photo src="/images/laptop.jpg" alt="" className="aspect-[4/3.2]" /></Reveal>
           <div>
